@@ -1,10 +1,12 @@
 -- Sample data for trying out the app. Run once in the Supabase SQL editor.
--- Everything is made up and is created under your Captain account. Delete it from the app when you are done.
+-- Everything is made up and is created under YOUR account (the email in my_login below), so you show as the author of all of it.
+-- Delete it from the app when you are done.
 -- It does nothing if Finance, Documents or Inventory already hold rows, so running it twice is harmless.
 -- It runs as one step: if anything fails, nothing is added.
 
 do $$
 declare
+  my_login constant text := 'f20260801@pilani.bits-pilani.ac.in';  -- the account that will own every sample row
   cap_email text; cap uuid; me text;
   d1 uuid; d2 uuid; d3 uuid; r1 uuid; r2 uuid; r3 uuid;
 begin
@@ -13,12 +15,12 @@ begin
     return;
   end if;
 
-  select email into cap_email from public.members where role = 'Captain' order by email limit 1;
-  if cap_email is null then raise exception 'No Captain found in members.'; end if;
+  select email into cap_email from public.members where lower(email) = lower(my_login);
+  if cap_email is null then raise exception '% is not in the members table.', my_login; end if;
   select id into cap from auth.users where lower(email) = lower(cap_email);
-  if cap is null then raise exception 'The Captain (%) has never signed in, so there is no login for them yet. Sign in once, then run this again.', cap_email; end if;
+  if cap is null then raise exception '% has never signed in, so there is no login for it yet. Sign in once, then run this again.', cap_email; end if;
 
-  -- Act as the Captain for this script, so the database fills in the author and log fields the same way the app does.
+  -- Act as you for this script, so the database fills in the author and log fields the same way the app does.
   perform set_config('request.jwt.claim.sub', cap::text, true);
   perform set_config('request.jwt.claims', json_build_object('sub', cap, 'email', cap_email, 'role', 'authenticated')::text, true);
   me := public.my_name();

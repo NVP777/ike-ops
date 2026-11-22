@@ -20,13 +20,6 @@ export default function RootLayout({ children }) {
   return (
     <html lang="en" className={`${disp.variable} ${body.variable} ${logo.variable} ${head.variable} ${title.variable} ${small.variable}`}>
       <body>
-        <svg width="0" height="0" style={{ position: 'absolute' }} aria-hidden="true" focusable="false">
-          <filter id="lg-refract" x="0%" y="0%" width="100%" height="100%" colorInterpolationFilters="sRGB">
-            <feTurbulence type="fractalNoise" baseFrequency="0.008 0.012" numOctaves="2" seed="7" result="n" />
-            <feGaussianBlur in="n" stdDeviation="2" result="nb" />
-            <feDisplacementMap in="SourceGraphic" in2="nb" scale="38" xChannelSelector="R" yChannelSelector="G" />
-          </filter>
-        </svg>
         <AuthProvider>
           <AuthGate>{children}</AuthGate>
         </AuthProvider>
