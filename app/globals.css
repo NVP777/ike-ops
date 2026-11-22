@@ -3,7 +3,12 @@
 *{box-sizing:border-box;margin:0}
 html,body{height:100%}
 body {
-  background: radial-gradient(120% 70% at 85% 100%, #4a0c0c 0, #060507 60%);
+  background:
+    radial-gradient(60% 45% at 88% 8%, rgba(255,106,90,.55), transparent 70%),
+    radial-gradient(55% 40% at 8% 42%, rgba(232,57,47,.5), transparent 70%),
+    radial-gradient(70% 50% at 70% 100%, rgba(255,140,70,.5), transparent 70%),
+    radial-gradient(120% 70% at 85% 100%, #6a1010 0, #0a0507 62%);
+  background-attachment: fixed;
   color: var(--ink);
   font: 400 15px/1.45 var(--font-small), var(--body);
 }
@@ -401,9 +406,9 @@ button,input,select,textarea{font-family:inherit}
 
 /* ---- Glass and soft "continuous" corners (an overlay on top of the rules above; delete this block to go back) ---- */
 /* Liquid glass: almost clear, a light blur, bright specular rims, and (Chromium) real refraction of what is behind. */
-:root{--glass:rgba(255,255,255,.035);--lg-blur:blur(5px) saturate(1.9) brightness(1.12);--lg-rim:inset 1.5px 1.5px 0 -.5px rgba(255,255,255,.55),inset -1.5px -1.5px 0 -.5px rgba(255,255,255,.22),inset 0 0 14px rgba(255,255,255,.07),inset 0 -10px 18px -8px rgba(255,255,255,.08),0 8px 30px rgba(0,0,0,.25)}
+:root{--glass:rgba(255,255,255,.09);--lg-blur:blur(9px) saturate(1.8) brightness(1.1);--lg-rim:inset 0 0 0 1px rgba(255,255,255,.3),inset 0 1.5px 1px rgba(255,255,255,.55),inset 0 -1.5px 1px rgba(255,255,255,.2),inset 0 0 22px rgba(255,255,255,.12),0 10px 30px rgba(0,0,0,.22)}
 .glass,.stat,.gar-card,.pit-res{
-  background:linear-gradient(135deg,rgba(255,255,255,.12),rgba(255,255,255,0) 40%,rgba(255,255,255,0) 62%,rgba(255,255,255,.07)),var(--glass);
+  background:linear-gradient(160deg,rgba(255,255,255,.14),rgba(255,255,255,.02) 50%,rgba(255,255,255,.06)),var(--glass);
   backdrop-filter:var(--lg-blur);-webkit-backdrop-filter:var(--lg-blur);
   border:0;
   box-shadow:var(--lg-rim);
@@ -414,9 +419,9 @@ button,input,select,textarea{font-family:inherit}
 .glass{border-radius:24px} .glass.seg{border-radius:18px}
 .stat,.pit-res{border-radius:20px} .gar-card{border-radius:22px}
 .sheet>div{background:linear-gradient(135deg,rgba(255,255,255,.12),rgba(255,255,255,.02) 45%),rgba(18,12,13,.38);backdrop-filter:blur(14px) saturate(1.9) brightness(1.1);-webkit-backdrop-filter:blur(14px) saturate(1.9) brightness(1.1);border:0;border-radius:30px 30px 0 0;box-shadow:var(--lg-rim)}
-#dock{background:linear-gradient(135deg,rgba(255,255,255,.14),rgba(255,255,255,.02) 45%,rgba(255,255,255,.06)),rgba(255,255,255,.03);backdrop-filter:var(--lg-blur);-webkit-backdrop-filter:var(--lg-blur);border:0;box-shadow:var(--lg-rim),0 14px 36px rgba(0,0,0,.4)}
+#dock{background:linear-gradient(160deg,rgba(255,255,255,.16),rgba(255,255,255,.03) 50%,rgba(255,255,255,.07)),rgba(255,255,255,.07);backdrop-filter:var(--lg-blur);-webkit-backdrop-filter:var(--lg-blur);border:0;box-shadow:var(--lg-rim),0 14px 36px rgba(0,0,0,.4)}
 .btn{border-radius:14px;box-shadow:inset 0 1px 0 rgba(255,255,255,.22)}
-.btn.ghost{background:rgba(255,255,255,.04);backdrop-filter:var(--lg-blur);-webkit-backdrop-filter:var(--lg-blur);box-shadow:var(--lg-rim)}
+.btn.ghost{background:rgba(255,255,255,.08);backdrop-filter:var(--lg-blur);-webkit-backdrop-filter:var(--lg-blur);box-shadow:var(--lg-rim)}
 input,textarea,select{border-radius:14px}
 .tile{border-radius:26px} .alert{border-radius:0 14px 14px 0}
 .rcpt,.viewer{border-radius:16px} .thumb{border-radius:12px}
